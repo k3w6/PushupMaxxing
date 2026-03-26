@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Pushup Maxxing</title>
+    
+    <!-- PWA Meta Tags for iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pushup Max">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="animate">
+            <h1 class="logo">PUSHUP MAXXING</h1>
+            <p class="tagline">EVOLVE BEYOND LIMITS</p>
+        </header>
+
+        <main>
+            <!-- Stats Overview -->
+            <section class="card animate" style="animation-delay: 0.1s;">
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Daily Max</span>
+                        <div class="stat-value" id="daily-max">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Streak</span>
+                        <div class="stat-value" id="streak">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="card animate" style="animation-delay: 0.2s;">
+                <h2 style="font-size: 1.1rem; margin-bottom: 1rem;">LOG NEW MAX</h2>
+                <div class="input-group">
+                    <input type="number" id="pushup-input" placeholder="0" inputmode="numeric">
+                    <button class="btn-primary" id="log-btn">SUBMIT REP MAX</button>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card animate" style="animation-delay: 0.3s;">
+                <h2 style="font-size: 1.1rem; margin-bottom: 1rem;">RECENT LOGS</h2>
+                <div id="history-list">
+                    <!-- History items will be injected here -->
+                    <p style="color: var(--text-dim); text-align: center; font-size: 0.9rem;">No logs yet. Start grinding!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(reg => {
+                    console.log('SW Registered', reg);
+                }).catch(err => {
+                    console.log('SW Failed', err);
+                });
+            });
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
